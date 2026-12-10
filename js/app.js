@@ -35,12 +35,12 @@
   };
   PP.AVORDER = ['boy', 'boy2', 'boy3', 'girl', 'girl2', 'girl3', 'hijab', 'hijab2', 'hijab3'];
   PP.AV_GURU = {
-    guru0: { name: 'Pak Ahmad',  idle: 'guru_laki_0',      walk: ['guru_laki_0',      'guru_laki_1']      },
-    guru1: { name: 'Pak Bima',   idle: 'guru_laki_1',      walk: ['guru_laki_1',      'guru_laki_0']      },
-    guru2: { name: 'Bu Kartini', idle: 'guru_cewek_0',     walk: ['guru_cewek_0',     'guru_cewek_1']     },
-    guru3: { name: 'Bu Fatimah', idle: 'guru_cewek_1',     walk: ['guru_cewek_1',     'guru_cewek_0']     },
-    guru4: { name: 'Pak Guru',   idle: 'guru_laki_kaca_0', walk: ['guru_laki_kaca_0', 'guru_laki_kaca_1'] },
-    guru5: { name: 'Bu Guru',    idle: 'guru_cewek_kaca_0',walk: ['guru_cewek_kaca_0','guru_cewek_kaca_1']}
+    guru0: { name: 'Pak Ahmad',  idle: 'guru_laki_0',      walk: ['guru_laki_0'] },
+    guru1: { name: 'Pak Bima',   idle: 'guru_laki_1',      walk: ['guru_laki_1'] },
+    guru2: { name: 'Bu Kartini', idle: 'guru_cewek_0',     walk: ['guru_cewek_0'] },
+    guru3: { name: 'Bu Fatimah', idle: 'guru_cewek_1',     walk: ['guru_cewek_1'] },
+    guru4: { name: 'Pak Guru',   idle: 'guru_laki_kaca_0', walk: ['guru_laki_kaca_0'] },
+    guru5: { name: 'Bu Guru',    idle: 'guru_cewek_kaca_0',walk: ['guru_cewek_kaca_0'] }
   };
   PP.GURU_ORDER = ['guru0', 'guru1', 'guru2', 'guru3', 'guru4', 'guru5'];
   /* Akun guru = memilih tombol "Guru" di layar awal, ATAU memakai karakter guru. Tanpa PIN. */

@@ -190,6 +190,7 @@
     return null;
   }
   function check() {
+    if (window.PPLoadActive) return;            // layar loading masih tampil: tunggu event 'pp-ready'
     const s = state();
     if (s === cur) return;
     const prev = cur; cur = s;
@@ -206,6 +207,7 @@
     const m = document.getElementById('modal');
     if (m) mo.observe(m, { childList: true, attributes: true, attributeFilter: ['hidden'] });
     let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (box && box.classList.contains('on') && !place(curN)) stop(); }, 200); });
+    document.addEventListener('pp-ready', () => { cur = null; schedule(); });
     schedule();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a6fc1"/><stop offset="1" stop-color="#06487d"/></linearGradient>
+<clipPath id="c"><path d="M3 50 A47 34 0 1 0 97 50 A47 34 0 1 0 3 50 Z"/></clipPath></defs>
+<path d="M3 50 A47 34 0 1 0 97 50 A47 34 0 1 0 3 50 Z" transform="translate(0 3.5)" fill="#000" opacity=".28"/>
+<path d="M3 50 A47 34 0 1 0 97 50 A47 34 0 1 0 3 50 Z" fill="url(#g)"/>
+<g clip-path="url(#c)"><path d="M3 50 A47 34 0 1 0 97 50 A47 34 0 1 0 3 50 Z" fill="none" stroke="#fff" stroke-opacity=".30" stroke-width="9"/><ellipse cx="34" cy="20" rx="34" ry="13" fill="#fff" opacity=".20" transform="rotate(-18 34 20)"/></g>
+<path d="M3 50 A47 34 0 1 0 97 50 A47 34 0 1 0 3 50 Z" fill="none" stroke="#2b1608" stroke-width="3.6" stroke-linejoin="round"/>
+<g transform="translate(50 50) scale(0.74) translate(-50 -50)"><path d="M30 70 Q14 70 14 56 Q14 44 27 42 Q30 26 48 26 Q64 26 69 40 Q86 40 86 56 Q86 70 70 70 Z" fill="#FFF6DC" stroke="#2b1608" stroke-width="4.1891891891891895" stroke-linejoin="round"/>
+<path d="M36 36 Q42 30 50 30" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".0"/>
+<path d="M50 40 V62 M40 54 L50 64 L60 54" fill="none" stroke="#2b1608" stroke-width="9.68918918918919" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 40 V62 M40 54 L50 64 L60 54" fill="none" stroke="#3DD16B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

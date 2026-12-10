@@ -1,0 +1,126 @@
+/* =========================================================
+   TEMA DESA PIXEL — hanya untuk Menu Utama (body[data-screen=menu]).
+   Hanya TAMPILAN: tidak mengubah fungsi, urutan, atau isi menu.
+   Aset: assets/ui/ (latar bg_desa.png, ikon i_*.png dipotong dari desain yang Anda kirim).
+   Bagian: 1 latar · 2 HUD atas · 3 panel kiri · 4 kartu menu · 5 dock bawah.
+   ========================================================= */
+body[data-screen="menu"] { --tj-line:#3a2012; --tj-wood1:#b87636; --tj-wood2:#8b5224; --tj-cream1:#f9e8b9; --tj-cream2:#efd398; }
+.tj-px { image-rendering: pixelated; }
+
+/* ---- 1. latar desa pixel ---- */
+body[data-screen="menu"] #app.scr-menu { background: url(../assets/ui/bg_desa.png) center bottom / cover no-repeat, #6cc04a !important; image-rendering: pixelated; }
+
+/* ---- 2. HUD kayu ---- */
+body[data-screen="menu"] #hud { background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,.05) 2px 4px), linear-gradient(#c68240, #8f5426) !important;
+  border-bottom: 4px solid var(--tj-line) !important; box-shadow: inset 0 3px 0 #e0a965, 0 3px 0 rgba(0,0,0,.3) !important; }
+body[data-screen="menu"] #hudTitle { font-family: 'Pixelify Sans', var(--display); font-weight: 700; font-size: 1.35rem; color: #fff; display: flex; align-items: center; gap: 8px;
+  text-shadow: -2px 0 #3a2012, 2px 0 #3a2012, 0 -2px #3a2012, 0 2px #3a2012, -1px -1px #3a2012, 1px 1px #3a2012, -1px 1px #3a2012, 1px -1px #3a2012; }
+body[data-screen="menu"] #hudTitle::before { content: ""; width: 34px; height: 36px; flex: none; background: url(../assets/ui/ikon/dk_menu.svg) center / contain no-repeat; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
+body[data-screen="menu"] #hud .hud-clock, body[data-screen="menu"] #hud .hud-player, body[data-screen="menu"] #hud .hud-lv, body[data-screen="menu"] #hud .hud-stars { background: rgba(58,32,18,.62); border-radius: 12px; padding: 3px 9px; box-shadow: inset 0 0 0 2px rgba(255,214,150,.28); color: #fff7e0; }
+body[data-screen="menu"] #hud .hud-btn { background: linear-gradient(#fff3d0, #ecd195); border: 3px solid var(--tj-line); border-radius: 10px; box-shadow: inset 0 0 0 2px #fff9e6, 0 3px 0 var(--tj-line); }
+body[data-screen="menu"] #hud .hud-exit { background: linear-gradient(#ff6a5a, #d62d28) !important; color: #fff; }
+
+/* ---- 3. panel kiri & video: bingkai kayu, isi krem ---- */
+body[data-screen="menu"] .hub .panel, body[data-screen="menu"] .hub .prog-card { background: linear-gradient(var(--tj-cream1), var(--tj-cream2)) !important; border: 4px solid #8a521f !important; border-radius: 10px !important;
+  box-shadow: 0 0 0 2px var(--tj-line), inset 0 0 0 2px #fff4cf, 0 4px 0 2px var(--tj-line) !important; }
+body[data-screen="menu"] .hub .prog-card .btn { font-family: 'Pixelify Sans', var(--display); font-weight: 700; color: #fff; border: 3px solid var(--tj-line) !important; border-radius: 7px !important;
+  text-shadow: 0 2px 0 rgba(0,0,0,.45); box-shadow: inset 0 3px 0 rgba(255,255,255,.4), inset 0 -3px 0 rgba(0,0,0,.2), 0 3px 0 var(--tj-line) !important; }
+body[data-screen="menu"] .hub .prog-card .btn.green, body[data-screen="menu"] .hub .prog-card .pc-main { background: linear-gradient(#58c43a, #2f8c20) !important; }
+body[data-screen="menu"] .hub .prog-card .btn.gold { background: linear-gradient(#ffb43a, #e8830f) !important; }
+body[data-screen="menu"] .hub .prog-card .btn.blue { background: linear-gradient(#3f95f2, #1f62c8) !important; }
+body[data-screen="menu"] .hub .hub-vid .fx-video-slot { border: 4px solid #8a521f; border-radius: 8px; box-shadow: 0 0 0 2px var(--tj-line), 0 4px 0 2px var(--tj-line); overflow: hidden; }
+body[data-screen="menu"] .hub .pc-top b, body[data-screen="menu"] .hub .pc-l b { font-family: 'Pixelify Sans', var(--display); color: #3a2012; }
+
+/* ---- 4. kartu menu: bingkai pixel + paku emas, ikon dari desain ---- */
+body[data-screen="menu"] .hub .menu-card { border: 3px solid var(--tj-line) !important; border-radius: 8px !important; position: relative;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.4), inset 0 -5px 0 rgba(0,0,0,.16), 0 3px 0 #2a170a !important; }
+body[data-screen="menu"] .hub .menu-card::before { content: "" !important; display: block !important; position: absolute; inset: 2px; pointer-events: none; z-index: 2;
+  background:
+   radial-gradient(circle at 4px 4px, #ffe58f 0 1.5px, #8a5a14 2px, transparent 2.6px),
+   radial-gradient(circle at calc(100% - 4px) 4px, #ffe58f 0 1.5px, #8a5a14 2px, transparent 2.6px),
+   radial-gradient(circle at 4px calc(100% - 4px), #ffe58f 0 1.5px, #8a5a14 2px, transparent 2.6px),
+   radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), #ffe58f 0 1.5px, #8a5a14 2px, transparent 2.6px); }
+body[data-screen="menu"] .hub .menu-card b { font-family: 'Pixelify Sans', var(--display) !important; font-weight: 700 !important; color: #fff !important; letter-spacing: 0 !important;
+  text-shadow: -1px 0 #2b160a, 1px 0 #2b160a, 0 -1px #2b160a, 0 1px #2b160a, -1px -1px #2b160a, 1px 1px #2b160a, -1px 1px #2b160a, 1px -1px #2b160a !important; }
+body[data-screen="menu"] .hub .mc-plate { background-color: transparent !important; background-repeat: no-repeat !important; background-position: center !important; background-size: contain !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+  width: 100% !important; max-width: 100% !important; aspect-ratio: auto !important; max-height: none !important; font-size: 0 !important; color: transparent !important; filter: drop-shadow(0 2px 0 rgba(0,0,0,.28)); }
+body[data-screen="menu"] .hub .mc-plate::after { display: none !important; }
+body[data-screen="menu"] .hub .mc-plate > * { visibility: hidden; }
+body[data-screen="menu"] .hub .menu-card:hover .mc-plate { transform: scale(1.08); }
+
+/* ---- 4b. warna kartu (19 warna berbeda) + ikon SVG gambar sendiri (bentuk bangun datar berbeda-beda), lihat assets/ui/ikon/ ---- */
+body[data-screen="menu"] .hub .menu-card[data-go="planning"] { background: linear-gradient(#f68031, #d75b08) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="planning"] .mc-plate { background-image: url(../assets/ui/ikon/planning.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="pendahuluan"] { background: linear-gradient(#2eda62, #1b9c42) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="pendahuluan"] .mc-plate { background-image: url(../assets/ui/ikon/pendahuluan.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="absen"] { background: linear-gradient(#358df2, #0c64c9) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="absen"] .mc-plate { background-image: url(../assets/ui/ikon/absen.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="tujuan"] { background: linear-gradient(#f03756, #c70e2d) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="tujuan"] .mc-plate { background-image: url(../assets/ui/ikon/tujuan.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="video"] { background: linear-gradient(#9952e9, #6f19d0) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="video"] .mc-plate { background-image: url(../assets/ui/ikon/video.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="materi_hub"] { background: linear-gradient(#f25498, #e3116c) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="materi_hub"] .mc-plate { background-image: url(../assets/ui/ikon/materi_hub.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="eksplorasi"] { background: linear-gradient(#0ed7e6, #0a98a2) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="eksplorasi"] .mc-plate { background-image: url(../assets/ui/ikon/eksplorasi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="peta"] { background: linear-gradient(#85d826, #609c1b) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="peta"] .mc-plate { background-image: url(../assets/ui/ikon/peta.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="games"] { background: linear-gradient(#6050eb, #2a17d3) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="games"] .mc-plate { background-image: url(../assets/ui/ikon/games.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="kuis"] { background: linear-gradient(#fac32d, #e5a904) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="kuis"] .mc-plate { background-image: url(../assets/ui/ikon/kuis.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="refleksi"] { background: linear-gradient(#f46b5c, #f02e18) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="refleksi"] .mc-plate { background-image: url(../assets/ui/ikon/refleksi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="nilai"] { background: linear-gradient(#fae037, #efd004) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="nilai"] .mc-plate { background-image: url(../assets/ui/ikon/nilai.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="integrasi"] { background: linear-gradient(#d262e3, #b123c7) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="integrasi"] .mc-plate { background-image: url(../assets/ui/ikon/integrasi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="offline"] { background: linear-gradient(#27bbf6, #088ec3) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="offline"] .mc-plate { background-image: url(../assets/ui/ikon/offline.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="lomba"] { background: linear-gradient(#19d093, #119166) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="lomba"] .mc-plate { background-image: url(../assets/ui/ikon/lomba.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="presentasi"] { background: linear-gradient(#5776ee, #163ede) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="presentasi"] .mc-plate { background-image: url(../assets/ui/ikon/presentasi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="pengaturan"] { background: linear-gradient(#768aa7, #4f627c) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="pengaturan"] .mc-plate { background-image: url(../assets/ui/ikon/pengaturan.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="rotasi"] { background: linear-gradient(#ec45cb, #cc14a7) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="rotasi"] .mc-plate { background-image: url(../assets/ui/ikon/rotasi.svg) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="stasiun_hub"] { background: linear-gradient(#ad6a3c, #714527) !important; }
+body[data-screen="menu"] .hub .menu-card[data-go="stasiun_hub"] .mc-plate { background-image: url(../assets/ui/ikon/stasiun_hub.svg) !important; }
+
+/* ---- 5. dock kayu ---- */
+body[data-screen="menu"] #dock { background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,.05) 2px 4px), linear-gradient(#a8692c, #7b461d) !important;
+  border-top: 4px solid var(--tj-line) !important; box-shadow: inset 0 3px 0 #cf9250, 0 -3px 0 rgba(0,0,0,.25) !important; gap: 6px !important; }
+body[data-screen="menu"] #dock .dk { background: linear-gradient(#c68240, #9a5c27); border: 3px solid var(--tj-line); border-radius: 7px; color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255,225,170,.5), inset 0 -3px 0 rgba(0,0,0,.2); }
+body[data-screen="menu"] #dock .dk span:last-child { font-family: 'Pixelify Sans', var(--display); font-weight: 700; color: #fff;
+  text-shadow: -1px 0 #2b160a, 1px 0 #2b160a, 0 -1px #2b160a, 0 1px #2b160a; }
+body[data-screen="menu"] #dock .dk.on { background: linear-gradient(#ffe36a, #f2a91c); box-shadow: inset 0 2px 0 rgba(255,255,255,.6), inset 0 -3px 0 rgba(0,0,0,.15), 0 0 0 2px #ffd86b; }
+body[data-screen="menu"] #dock .dk .ico { background-color: transparent !important; background-repeat: no-repeat !important; background-position: center !important; background-size: contain !important; border: 0 !important; box-shadow: none !important;
+  width: 38px !important; height: 34px !important; font-size: 0 !important; filter: drop-shadow(0 2px 0 rgba(0,0,0,.3)); }
+body[data-screen="menu"] #dock .dk .ico > * { visibility: hidden; }
+body[data-screen="menu"] #dock .dk[data-go="menu"] .ico { background-image: url(../assets/ui/ikon/dk_menu.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="peta"] .ico { background-image: url(../assets/ui/ikon/dk_peta.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="materi_hub"] .ico { background-image: url(../assets/ui/ikon/dk_materi.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="games"] .ico { background-image: url(../assets/ui/ikon/dk_games.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="kuis"] .ico { background-image: url(../assets/ui/ikon/dk_kuis.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="jelajah"] .ico { background-image: url(../assets/ui/ikon/dk_jelajah.svg) !important; }
+body[data-screen="menu"] #dock .dk[data-go="nilai"] .ico { background-image: url(../assets/ui/ikon/dk_nilai.svg) !important; }
+@media (max-width: 520px) { body[data-screen="menu"] #hud .hud-clock, body[data-screen="menu"] #hud .hud-player, body[data-screen="menu"] #hud .hud-lv, body[data-screen="menu"] #hud .hud-stars { padding: 2px 4px; border-radius: 9px; } body[data-screen="menu"] #hud { gap: 4px; } }
+
+/* ---- 6. animasi ikon (pelan, bergaya pixel; dimatikan bila perangkat meminta gerak minimal) ---- */
+@keyframes tj-bob   { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.04); } }
+@keyframes tj-pop   { 0% { transform: scale(1); } 30% { transform: scale(1.22, .84); } 55% { transform: scale(.92, 1.16) translateY(-5px); } 80% { transform: scale(1.1) translateY(-1px); } 100% { transform: scale(1.12); } }
+@keyframes tj-spark { 0%, 72%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } 92% { opacity: .85; transform: scale(.55) rotate(90deg); } }
+body[data-screen="menu"] .hub .menu-card .mc-plate { animation: tj-bob 2.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.37s); transform-origin: 50% 70%; will-change: transform; }
+body[data-screen="menu"] .hub .menu-card:hover .mc-plate, body[data-screen="menu"] .hub .menu-card:focus-visible .mc-plate { animation: tj-pop .55s cubic-bezier(.3, 1.4, .5, 1) forwards; }
+body[data-screen="menu"] .hub .menu-card:active .mc-plate { animation: none; transform: scale(.88); }
+body[data-screen="menu"] .hub .menu-card .mc-ic::after { content: ""; position: absolute; top: 1px; right: 14%; width: 10px; height: 10px; pointer-events: none; z-index: 3;
+  background: linear-gradient(#fff, #fff) center / 2px 100% no-repeat, linear-gradient(#fff, #fff) center / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #ffe58f); opacity: 0; animation: tj-spark 3.6s linear infinite; animation-delay: calc(var(--i, 0) * -.53s); }
+body[data-screen="menu"] #dock .dk .ico { transform-origin: 50% 80%; transition: transform .15s; }
+body[data-screen="menu"] #dock .dk:hover .ico { animation: tj-pop .5s cubic-bezier(.3, 1.4, .5, 1) forwards; }
+body[data-screen="menu"] #dock .dk.on .ico { animation: tj-bob 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-screen="menu"] .hub .menu-card .mc-plate, body[data-screen="menu"] .hub .menu-card .mc-ic::after, body[data-screen="menu"] #dock .dk .ico { animation: none !important; }
+}

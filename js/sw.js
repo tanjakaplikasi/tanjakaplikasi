@@ -10,7 +10,7 @@
    - Pesan {type:'CACHE_ALL', urls:[...]} dari halaman = unduh semua aset untuk offline.
    Naikkan VERSION setiap kali kode/aset berubah agar cache lama diganti.
    ========================================================= */
-const VERSION = 'pp-v80';
+const VERSION = 'pp-v81';
 const CORE = CORE_LIST();
 function CORE_LIST() {
   return ['./', 'index.html', 'css/style.css', 'manifest.webmanifest', 'offline.html', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
@@ -28,6 +28,7 @@ self.addEventListener('activate', e => {
   e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('pp-') && k !== VERSION) await caches.delete(k); await self.clients.claim(); })());
 });
 const isFont = u => /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+const isLib3d = u => /^(ajax\.googleapis\.com|cdn\.jsdelivr\.net|www\.gstatic\.com)$/.test(u.hostname) && /(model-viewer|meshopt|draco)/i.test(u.pathname);
 async function rangeResponse(req, res) {
   const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || ''); if (!m) return res;
   const b = await res.arrayBuffer(), n = b.byteLength; let s = m[1] === '' ? Math.max(0, n - +m[2]) : +m[1], en = m[1] !== '' && m[2] !== '' ? +m[2] : n - 1; en = Math.min(en, n - 1);
@@ -36,6 +37,7 @@ async function rangeResponse(req, res) {
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return; const u = new URL(req.url);
   if (u.origin !== location.origin) {
+    if (isLib3d(u)) { e.respondWith((async () => { const c = await caches.open(VERSION), h = await c.match(req); if (h) return h; const r = await fetch(req); if (r.ok || r.type === 'opaque') c.put(req, r.clone()).catch(() => { }); return r; })()); return; }
     if (isFont(u)) e.respondWith((async () => { const c = await caches.open(VERSION), h = await c.match(req); const f = fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => h); return h || f; })());
     return;                                                              // Firebase dll: langsung jaringan
   }

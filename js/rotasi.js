@@ -791,13 +791,19 @@
   const scanMsg = (t, err) => { const m = scanQ('#scMsg'); if (m) { m.textContent = t; m.style.background = err ? 'rgba(160,30,30,.9)' : 'rgba(0,0,0,.6)'; } };
   const scanStopStream = () => { try { if (Scan.stream) Scan.stream.getTracks().forEach(t => t.stop()); } catch (e) { } Scan.stream = null; const v = scanQ('#scVideo'); if (v) { try { v.pause(); } catch (e) { } v.srcObject = null; } };
   const scanClose = () => {
-    scanCaf(Scan.raf); scanStopStream();
+    scanCaf(Scan.raf); scanStopStream(); try { window.PPAR && PPAR.hide(); } catch (e) { }
     if (Scan.key) { document.removeEventListener('keydown', Scan.key, true); Scan.key = null; }
     if (Scan.el) { Scan.el.remove(); Scan.el = null; }
     Scan.found = false; Scan.busy = false;
   };
+  const scanFoundAR = id => {
+    Scan.found = true; scanCaf(Scan.raf);
+    const res = scanQ('#scRes'); if (res) res.hidden = true;
+    PPAR.show(id, { stage: scanQ('.scan-stage'), onAgain: () => scanAct('again') });
+  };
   const scanFound = txt => {
     Scan.found = true; scanCaf(Scan.raf); try { navigator.vibrate && navigator.vibrate(80); } catch (e) { }
+    const arId = window.PPAR && PPAR.parse(txt); if (arId) return scanFoundAR(arId);
     const u = scanUrl(txt), same = u && u.origin === location.origin, f = scanQ('#scFrame'); if (f) f.style.borderColor = '#ffd34d';
     const res = scanQ('#scRes'); if (!res) return;
     res.hidden = false;
@@ -818,6 +824,7 @@
     Scan.raf = scanRaf(scanLoop);
   };
   const scanStart = async () => {
+    try { window.PPAR && PPAR.hide(); } catch (e) { }
     scanStopStream(); Scan.found = false; const res = scanQ('#scRes'); if (res) res.hidden = true; const f = scanQ('#scFrame'); if (f) f.style.borderColor = '#7ed36b';
     const md = navigator.mediaDevices;
     if (!md || !md.getUserMedia) { scanMsg('Kamera tidak tersedia di tampilan ini (butuh https). Pakai tombol Pilih foto.', true); return; }
@@ -854,7 +861,7 @@
       if (u.origin === location.origin) { scanClose(); location.href = u.href; } else { try { window.open(u.href, '_blank', 'noopener'); } catch (e) { } }
     }
   };
-  const scanOpen = () => {
+  const scanOpen = opt => {
     if (Scan.el) return;
     const el = document.createElement('div'); el.id = 'ppScan'; el.className = 'scan-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Pemindai QR');
     el.innerHTML = '<div class="scan-top"><b>📷 Scan QR</b><button type="button" class="scan-btn" data-sc="close">✕ Tutup</button></div>' +
@@ -867,14 +874,15 @@
     el.querySelector('#scFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; scanPhoto(f); });
     Scan.key = e => { if (e.key === 'Escape') { e.stopPropagation(); scanClose(); } }; document.addEventListener('keydown', Scan.key, true);
     const c = el.querySelector('[data-sc="close"]'); if (c) c.focus();
-    scanStart();
+    const p = scanStart();
+    if (opt && opt.ar && window.PPAR) p.then(() => { if (Scan.el && !Scan.found) scanFoundAR(opt.ar); });
   };
-  window.PPScan = { open: scanOpen, close: scanClose, decode: scanDecode };
+  window.PPScan = { open: () => scanOpen(), openAR: id => { if (Scan.el) scanClose(); scanOpen({ ar: id }); }, close: scanClose, decode: scanDecode };
   const scanHud = () => {
     const h = document.getElementById('hud'); if (!h) return false; if (document.getElementById('hudScan')) return true;
     const b = document.createElement('button'); b.type = 'button'; b.id = 'hudScan'; b.className = 'hud-btn nosfx'; b.setAttribute('aria-label', 'Scan QR'); b.title = 'Scan QR';
     b.style.cssText = 'display:flex;align-items:center;justify-content:center;font-size:1.25rem;line-height:1;padding:0'; b.textContent = '📷';
-    b.addEventListener('click', scanOpen); h.insertBefore(b, h.querySelector('.hud-exit') || null); return true;
+    b.addEventListener('click', () => scanOpen()); h.insertBefore(b, h.querySelector('.hud-exit') || null); return true;
   };
   if (!scanHud()) document.addEventListener('DOMContentLoaded', scanHud);
   setTimeout(scanHud, 1500); setTimeout(scanHud, 4000);

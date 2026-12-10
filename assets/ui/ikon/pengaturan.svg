@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" shape-rendering="geometricPrecision">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#345079"/><stop offset="1" stop-color="#21344e"/></linearGradient>
+<clipPath id="c"><path d="M5 50 A45 45 0 1 0 95 50 A45 45 0 1 0 5 50 Z"/></clipPath></defs>
+<path d="M5 50 A45 45 0 1 0 95 50 A45 45 0 1 0 5 50 Z" transform="translate(0 3.5)" fill="#000" opacity=".28"/>
+<path d="M5 50 A45 45 0 1 0 95 50 A45 45 0 1 0 5 50 Z" fill="url(#g)"/>
+<g clip-path="url(#c)"><path d="M5 50 A45 45 0 1 0 95 50 A45 45 0 1 0 5 50 Z" fill="none" stroke="#fff" stroke-opacity=".30" stroke-width="9"/><ellipse cx="34" cy="20" rx="34" ry="13" fill="#fff" opacity=".20" transform="rotate(-18 34 20)"/></g>
+<path d="M5 50 A45 45 0 1 0 95 50 A45 45 0 1 0 5 50 Z" fill="none" stroke="#2b1608" stroke-width="3.6" stroke-linejoin="round"/>
+<g transform="translate(50 50) scale(0.96) translate(-50 -50)"><path d="M45.2 25.5 L46.0 17.2 L54.0 17.2 L54.8 25.5 L64.0 29.3 L70.3 24.0 L76.0 29.7 L70.7 36.0 L74.5 45.2 L82.8 46.0 L82.8 54.0 L74.5 54.8 L70.7 64.0 L76.0 70.3 L70.3 76.0 L64.0 70.7 L54.8 74.5 L54.0 82.8 L46.0 82.8 L45.2 74.5 L36.0 70.7 L29.7 76.0 L24.0 70.3 L29.3 64.0 L25.5 54.8 L17.2 54.0 L17.2 46.0 L25.5 45.2 L29.3 36.0 L24.0 29.7 L29.7 24.0 L36.0 29.3 Z M50 38 A12 12 0 1 0 50.1 38 Z" fill="#FFF6DC" fill-rule="evenodd" stroke="#2b1608" stroke-width="3.229166666666667" stroke-linejoin="round"/>
+<circle cx="50" cy="50" r="18" fill="none" stroke="#FFC93C" stroke-width="4.5"/>
+<circle cx="50" cy="50" r="12" fill="none" stroke="#2b1608" stroke-width="2.583333333333334"/></g></svg>

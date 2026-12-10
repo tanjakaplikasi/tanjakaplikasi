@@ -9,7 +9,7 @@
 @media (min-aspect-ratio: 5/4) and (min-width: 760px) and (min-height: 500px) {
   body .hub { grid-template-columns: minmax(200px, 250px) minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) !important; gap: 10px !important; }
   body .wrap:has(> .hub.pg-has) { max-width: 1500px; }
-  body .hub.pg-has { grid-template-columns: minmax(200px, 250px) minmax(0, 500px) minmax(0, 1fr) !important; }
+  body .hub.pg-has { grid-template-columns: minmax(200px, 250px) minmax(0, clamp(570px, 34vw, 690px)) minmax(0, 1fr) !important; }
 
   /* panel kiri lebih ramping */
   body .hub .prog-card { padding: 6px 8px !important; gap: 4px !important; border-width: 2px !important; border-radius: 12px !important; box-shadow: 0 2px 0 var(--line, #3a2418) !important; }
@@ -19,8 +19,8 @@
   /* kisi kartu: 5 kolom, baris pendek */
   body .hub .menu-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important; grid-template-rows: none !important;
-    grid-auto-rows: clamp(62px, 13vh, 90px) !important; gap: 6px !important; padding: 2px !important;
-    max-width: 640px !important; width: 100% !important; margin: 0 !important; align-content: start !important;
+    grid-auto-rows: clamp(70px, 16vh, 122px) !important; gap: 6px !important; padding: 2px !important;
+    max-width: 780px !important; width: 100% !important; margin: 0 !important; align-content: start !important;
   }
   body .hub .menu-card {
     aspect-ratio: auto !important; padding: 3px 2px 2px !important; gap: 1px !important;
@@ -32,11 +32,11 @@
   body .hub .mc-plate { height: 100% !important; width: auto !important; max-height: none !important; max-width: 62% !important; border-width: 2px !important; box-shadow: none !important; }
   body .hub .menu-card b {
     min-height: 0 !important; flex: none !important; padding: 0 1px !important; margin: 0 !important;
-    font-size: clamp(.54rem, 1.6vh, .68rem) !important; line-height: 1.05 !important; color: #fff !important;
+    font-size: clamp(.58rem, 1.8vh, .74rem) !important; line-height: 1.05 !important; color: #fff !important;
     background: none !important; border: 0 !important; text-shadow: 0 1px 0 rgba(0,0,0,.7) !important;
   }
   body .hub .mc-d { display: none !important; }
 
   /* video tutor guru: kolom kanan, di tengah kolom, tanpa latar */
-  body .hub.pg-has .pg-cell { display: block; grid-column: 3; grid-row: 1; align-self: center; justify-self: start; width: 100%; max-width: min(680px, 100%); }
+  body .hub.pg-has .pg-cell { display: block; grid-column: 3; grid-row: 1; align-self: center; justify-self: center; width: 100%; max-width: min(680px, 100%); }
 }
